@@ -9,7 +9,7 @@ import HeroVortex from '../../components/HeroVortex';
 import JsonLd from '../../components/JsonLd';
 import { readContent } from '../../lib/content';
 import { breadcrumbSchema } from '../../lib/schema';
-import { absoluteUrl } from '../../lib/site';
+import { absoluteUrl, DEFAULT_OG_IMAGE } from '../../lib/site';
 
 export const metadata = {
   title: 'Privacy Policy | EdgeWeb',
@@ -23,8 +23,9 @@ export const metadata = {
     title: 'Privacy Policy | EdgeWeb',
     description: 'What EdgeWeb collects, why, and how to ask us to change or delete it.',
     url: absoluteUrl('/privacy'),
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'EdgeWeb' }],
   },
-  twitter: { card: 'summary', site: '@edgewebco' },
+  twitter: { card: 'summary_large_image', images: [DEFAULT_OG_IMAGE], site: '@edgewebco' },
 };
 
 const css = readContent('home/style.css') + '\n' + readContent('shared/page-intro.css');
