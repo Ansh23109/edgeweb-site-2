@@ -211,6 +211,19 @@
   }
 
   /* ---------- capabilities interactive list ---------- */
+  // Icon paths mirror lib/categoryIcons.js — kept inline here since this
+  // file ships as a plain <script> string (via readContent + next/script),
+  // not an ES module, so it can't import that shared map directly.
+  const CAP_ICON_SVG = {
+    'Web Development': '<path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/>',
+    'App Development': '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    'Custom Software': '<rect x="4" y="3" width="16" height="6" rx="1.5"/><rect x="4" y="11" width="16" height="6" rx="1.5"/><path d="M7.5 6h.01M7.5 14h.01"/><path d="M4 20h16"/>',
+    'AI & Automation': '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>',
+    'Digital Marketing': '<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20M6.5 10.5l1.8-1.8 1.8 1.4 2.7-3.1"/>',
+    'Branding & UI/UX': '<path d="M3 21l3.3-.9 10.8-10.8-2.4-2.4L3.9 17.7 3 21z"/><path d="M13.6 8.4l2.4 2.4"/>',
+    'Low-Code / No-Code': '<rect x="2.5" y="8" width="19" height="8" rx="4"/><circle cx="16" cy="12" r="2.6"/>',
+    'Custom Solutions': '<rect x="3" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.2"/>',
+  };
   const capabilities = [
     {
       name:'Web Development',
@@ -268,7 +281,8 @@
   capabilities.forEach((cap, i)=>{
     const item = document.createElement('div');
     item.className = 'cap-item' + (i===0 ? ' active' : '');
-    item.innerHTML = `<span class="idx">${String(i+1).padStart(2,'0')}</span><h3>${cap.name}</h3>`;
+    const iconPath = CAP_ICON_SVG[cap.name] || CAP_ICON_SVG['Custom Solutions'];
+    item.innerHTML = `<span class="idx">${String(i+1).padStart(2,'0')}</span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${iconPath}</svg><h3>${cap.name}</h3>`;
     item.addEventListener('click', ()=> setActiveCap(i));
     item.addEventListener('mouseenter', ()=> setActiveCap(i));
     capList.appendChild(item);

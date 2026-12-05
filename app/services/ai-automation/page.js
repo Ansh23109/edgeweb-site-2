@@ -6,6 +6,7 @@ import StickyCtas from '../../../components/StickyCtas';
 import DiscoveryModal from '../../../components/DiscoveryModal';
 import ChromeEffects from '../../../components/ChromeEffects';
 import HeroVortex from '../../../components/HeroVortex';
+import ServiceCover from '../../../components/ServiceCover';
 import JsonLd from '../../../components/JsonLd';
 import { readContent } from '../../../lib/content';
 import { breadcrumbSchema, serviceSchema, faqSchema } from '../../../lib/schema';
@@ -65,6 +66,7 @@ export default function AiAutomationPage() {
           <HeroVortex />
           <div className="hero-vignette" aria-hidden="true" />
           <div className="wrap" dangerouslySetInnerHTML={{ __html: heroInnerHtml }} />
+          <div className="wrap"><ServiceCover name={svc.name} variant="hero" /></div>
         </section>
 
         <div dangerouslySetInnerHTML={{ __html: mainHtml }} />
