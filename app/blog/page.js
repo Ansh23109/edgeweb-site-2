@@ -6,6 +6,7 @@ import StickyCtas from '../../components/StickyCtas';
 import DiscoveryModal from '../../components/DiscoveryModal';
 import ChromeEffects from '../../components/ChromeEffects';
 import HeroVortex from '../../components/HeroVortex';
+import BlogCover from '../../components/BlogCover';
 import JsonLd from '../../components/JsonLd';
 import { readContent } from '../../lib/content';
 import { breadcrumbSchema } from '../../lib/schema';
@@ -59,6 +60,7 @@ export default function BlogIndexPage() {
             <div className="post-grid">
               {posts.map((post) => (
                 <a key={post.slug} href={`/blog/${post.slug}`} className="post-card reveal" data-cursor="Read" data-track={`cta_blog_index_${post.slug}`}>
+                  <BlogCover category={post.category} variant="card" />
                   <span className="cat">{post.category}</span>
                   <h2>{post.title}</h2>
                   <p>{post.excerpt}</p>

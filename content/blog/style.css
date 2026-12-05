@@ -1,3 +1,27 @@
+  /* ---------- blog: generated cover art (card + hero) ---------- */
+  .post-cover{
+    position:relative; overflow:hidden; border-radius:8px; border:1px solid var(--line);
+    background:radial-gradient(130% 160% at 12% 0%, var(--accent) 0%, var(--bg-raised-2) 52%, var(--bg) 100%);
+    display:flex; align-items:flex-end;
+  }
+  .post-cover-initial{
+    position:absolute; right:-14px; top:-38px; font-family:var(--f-display); font-style:italic; font-weight:300;
+    font-size:168px; line-height:1; color:rgba(245,241,236,0.07); pointer-events:none; user-select:none;
+    transition:color .25s ease;
+  }
+  .post-cover-top{ position:relative; z-index:1; display:flex; align-items:center; gap:10px; padding:16px 18px; }
+  .post-cover .cover-icon{ width:22px; height:22px; flex-shrink:0; color:var(--accent-bright); }
+  .post-cover .cover-cat{ font-size:11px; letter-spacing:0.07em; text-transform:uppercase; color:var(--ink); }
+
+  .post-cover--card{ aspect-ratio:16/9; width:100%; }
+  .post-cover--card .post-cover-initial{ font-size:130px; }
+
+  .post-cover--hero{ aspect-ratio:21/8; width:100%; margin-top:36px; }
+  .post-cover--hero .post-cover-initial{ font-size:220px; top:-56px; }
+  .post-cover--hero .post-cover-top{ padding:22px 26px; }
+  .post-cover--hero .cover-icon{ width:26px; height:26px; }
+  .post-cover--hero .cover-cat{ font-size:12px; }
+
   /* ---------- blog: post meta row ---------- */
   .post-meta{ display:flex; gap:16px; flex-wrap:wrap; align-items:center; font-size:12.5px; color:var(--ink-faint); letter-spacing:0.03em; text-transform:uppercase; }
   .post-meta .cat{ color:var(--accent-bright); }
@@ -33,9 +57,11 @@
      4 columns — last row only fills 2). An element-less empty track has
      nothing to paint a border on, so this renders nothing there instead. */
   .post-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line); margin-top:40px; }
-  .post-card{ background:var(--bg); padding:38px 34px; display:flex; flex-direction:column; gap:14px; text-decoration:none; transition:background .25s ease; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .post-card{ background:var(--bg); padding:0 0 34px; display:flex; flex-direction:column; gap:14px; text-decoration:none; transition:background .25s ease; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
   .post-card:hover{ background:var(--bg-raised); }
-  .post-card .cat{ font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-bright); }
+  .post-card:hover .post-cover-initial{ color:rgba(245,241,236,0.12); }
+  .post-card > *:not(.post-cover){ padding-left:34px; padding-right:34px; }
+  .post-card .cat{ font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-bright); margin-top:26px; }
   .post-card h2{ font-family:var(--f-display); font-style:italic; font-weight:400; font-size:22px; color:var(--ink); line-height:1.32; margin:0; }
   .post-card p{ font-size:14.5px; line-height:1.6; color:var(--ink-dim); margin:0; }
   .post-card .meta{ font-size:11.5px; color:var(--ink-faint); margin-top:auto; padding-top:16px; letter-spacing:0.02em; }

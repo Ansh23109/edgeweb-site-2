@@ -7,6 +7,7 @@ import StickyCtas from '../../../components/StickyCtas';
 import DiscoveryModal from '../../../components/DiscoveryModal';
 import ChromeEffects from '../../../components/ChromeEffects';
 import HeroVortex from '../../../components/HeroVortex';
+import BlogCover from '../../../components/BlogCover';
 import JsonLd from '../../../components/JsonLd';
 import { readContent } from '../../../lib/content';
 import { breadcrumbSchema, articleSchema } from '../../../lib/schema';
@@ -86,6 +87,7 @@ export default async function BlogPostPage({ params }) {
             </div>
             <h1 className="display-xl" style={{ marginTop: 22, maxWidth: '18ch' }}>{post.title}</h1>
             <p className="body-lg" style={{ marginTop: 24, maxWidth: '60ch' }}>{post.excerpt}</p>
+            <BlogCover category={post.category} variant="hero" />
           </div>
         </section>
 
