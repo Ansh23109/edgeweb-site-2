@@ -1,23 +1,23 @@
-// Branded, generated cover art for blog cards and post heroes — a gradient
-// field, an oversized faint display-type initial, and a line icon per
-// category. No stock photography and no placeholder images: every pixel is
-// CSS/SVG, drawn from the same palette as the rest of the site.
+// Cover art for blog cards and post heroes — a real stock photo per
+// category (lib/categoryIcons.js), darkened and tinted with the site's own
+// accent gradient in CSS so it reads as part of EdgeWeb rather than a
+// bolted-on stock image, plus a small line-icon badge for the category.
 
-import { iconFor } from '../lib/categoryIcons';
+import { iconFor, imageFor } from '../lib/categoryIcons';
 
 export default function BlogCover({ category, variant = 'card' }) {
   const icon = iconFor(category);
-  const initial = (category || '?').trim().charAt(0);
+  const image = imageFor(category);
 
   return (
-    <div className={`post-cover post-cover--${variant}`} aria-hidden="true">
-      <span className="post-cover-initial">{initial}</span>
-      <div className="post-cover-top">
+    <div className={`post-cover post-cover--${variant}`}>
+      <img src={image.src} alt={image.alt} className="cover-photo" loading="lazy" width="960" height="640" />
+      <div className="cover-tint" aria-hidden="true" />
+      <span className="cover-icon-badge" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="cover-icon">
           {icon}
         </svg>
-        <span className="cover-cat">{category}</span>
-      </div>
+      </span>
     </div>
   );
 }

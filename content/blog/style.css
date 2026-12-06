@@ -1,26 +1,28 @@
-  /* ---------- blog: generated cover art (card + hero) ---------- */
+  /* ---------- blog: cover photo (card + hero) — see BlogCover component --- */
   .post-cover{
     position:relative; overflow:hidden; border-radius:8px; border:1px solid var(--line);
-    background:radial-gradient(130% 160% at 12% 0%, var(--accent) 0%, var(--bg-raised-2) 52%, var(--bg) 100%);
-    display:flex; align-items:flex-end;
+    background:var(--bg-raised-2);
   }
-  .post-cover-initial{
-    position:absolute; right:-14px; top:-38px; font-family:var(--f-display); font-style:italic; font-weight:300;
-    font-size:168px; line-height:1; color:rgba(245,241,236,0.07); pointer-events:none; user-select:none;
-    transition:color .25s ease;
+  .post-cover .cover-photo{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;
+    transition:transform .5s ease;
   }
-  .post-cover-top{ position:relative; z-index:1; display:flex; align-items:center; gap:10px; padding:16px 18px; }
-  .post-cover .cover-icon{ width:22px; height:22px; flex-shrink:0; color:var(--accent-bright); }
-  .post-cover .cover-cat{ font-size:11px; letter-spacing:0.07em; text-transform:uppercase; color:var(--ink); }
+  .post-cover .cover-tint{
+    position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(200deg, rgba(122,27,52,0.38) 0%, rgba(11,10,12,0.1) 35%, rgba(11,10,12,0.72) 100%);
+  }
+  .post-cover .cover-icon-badge{
+    position:absolute; left:16px; bottom:16px; z-index:1; width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(11,10,12,0.55); border:1px solid rgba(245,241,236,0.18);
+  }
+  .post-cover .cover-icon{ width:18px; height:18px; color:var(--accent-bright); }
 
   .post-cover--card{ aspect-ratio:16/9; width:100%; }
-  .post-cover--card .post-cover-initial{ font-size:130px; }
 
   .post-cover--hero{ aspect-ratio:21/8; width:100%; margin-top:36px; }
-  .post-cover--hero .post-cover-initial{ font-size:220px; top:-56px; }
-  .post-cover--hero .post-cover-top{ padding:22px 26px; }
-  .post-cover--hero .cover-icon{ width:26px; height:26px; }
-  .post-cover--hero .cover-cat{ font-size:12px; }
+  .post-cover--hero .cover-icon-badge{ width:46px; height:46px; left:22px; bottom:22px; }
+  .post-cover--hero .cover-icon{ width:22px; height:22px; }
 
   /* ---------- blog: post meta row ---------- */
   .post-meta{ display:flex; gap:16px; flex-wrap:wrap; align-items:center; font-size:12.5px; color:var(--ink-faint); letter-spacing:0.03em; text-transform:uppercase; }
@@ -59,7 +61,7 @@
   .post-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line); margin-top:40px; }
   .post-card{ background:var(--bg); padding:0 0 34px; display:flex; flex-direction:column; gap:14px; text-decoration:none; transition:background .25s ease; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
   .post-card:hover{ background:var(--bg-raised); }
-  .post-card:hover .post-cover-initial{ color:rgba(245,241,236,0.12); }
+  .post-card:hover .cover-photo{ transform:scale(1.05); }
   .post-card > *:not(.post-cover){ padding-left:34px; padding-right:34px; }
   .post-card .cat{ font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-bright); margin-top:26px; }
   .post-card h2{ font-family:var(--f-display); font-style:italic; font-weight:400; font-size:22px; color:var(--ink); line-height:1.32; margin:0; }

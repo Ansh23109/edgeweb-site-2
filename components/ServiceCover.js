@@ -1,22 +1,23 @@
-// Branded, generated cover art for the services hub grid and service detail
-// hero sections — same recipe as BlogCover (gradient + oversized faint
-// serif initial + line icon), keyed by service name instead of a blog
-// category. Pure CSS/SVG: no stock photography, no placeholder images.
+// Cover art for the services hub grid and service detail hero — a real
+// stock photo per service (lib/categoryIcons.js), darkened and tinted with
+// the site's own accent gradient in CSS so it reads as part of EdgeWeb
+// rather than a bolted-on stock image, plus a small line-icon badge.
 
-import { iconFor } from '../lib/categoryIcons';
+import { iconFor, imageFor } from '../lib/categoryIcons';
 
 export default function ServiceCover({ name, variant = 'card' }) {
   const icon = iconFor(name);
-  const initial = (name || '?').trim().charAt(0);
+  const image = imageFor(name);
 
   return (
-    <div className={`svc-cover svc-cover--${variant}`} aria-hidden="true">
-      <span className="svc-cover-initial">{initial}</span>
-      <div className="svc-cover-top">
+    <div className={`svc-cover svc-cover--${variant}`}>
+      <img src={image.src} alt={image.alt} className="svc-cover-photo" loading="lazy" width="960" height="640" />
+      <div className="svc-cover-tint" aria-hidden="true" />
+      <span className="svc-cover-icon-badge" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="svc-cover-icon">
           {icon}
         </svg>
-      </div>
+      </span>
     </div>
   );
 }
