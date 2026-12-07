@@ -87,7 +87,7 @@ export default async function BlogPostPage({ params }) {
             </div>
             <h1 className="display-xl" style={{ marginTop: 22, maxWidth: '18ch' }}>{post.title}</h1>
             <p className="body-lg" style={{ marginTop: 24, maxWidth: '60ch' }}>{post.excerpt}</p>
-            <BlogCover category={post.category} variant="hero" />
+            <BlogCover category={post.category} variant="hero" image={post.coverImage} />
           </div>
         </section>
 

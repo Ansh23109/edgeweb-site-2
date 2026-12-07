@@ -60,7 +60,7 @@ export default function BlogIndexPage() {
             <div className="post-grid">
               {posts.map((post) => (
                 <a key={post.slug} href={`/blog/${post.slug}`} className="post-card reveal" data-cursor="Read" data-track={`cta_blog_index_${post.slug}`}>
-                  <BlogCover category={post.category} variant="card" />
+                  <BlogCover category={post.category} variant="card" image={post.coverImage} />
                   <span className="cat">{post.category}</span>
                   <h2>{post.title}</h2>
                   <p>{post.excerpt}</p>

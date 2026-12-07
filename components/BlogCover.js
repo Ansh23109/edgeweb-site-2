@@ -5,9 +5,9 @@
 
 import { iconFor, imageFor } from '../lib/categoryIcons';
 
-export default function BlogCover({ category, variant = 'card' }) {
+export default function BlogCover({ category, variant = 'card', image: imageOverride }) {
   const icon = iconFor(category);
-  const image = imageFor(category);
+  const image = imageOverride || imageFor(category);
 
   return (
     <div className={`post-cover post-cover--${variant}`}>
