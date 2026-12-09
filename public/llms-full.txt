@@ -54,6 +54,10 @@ https://www.edgeweb.co/services/low-code-no-code
 Custom dashboards, booking systems, portals, CRM/ERP systems, and data platforms built around a specific operational need.
 https://www.edgeweb.co/services/custom-solutions
 
+### Technology Consulting
+Independent technology consulting — audits, architecture reviews, build-vs-buy decisions, vendor/agency evaluation, and digital transformation roadmaps, for businesses without an in-house CTO.
+https://www.edgeweb.co/services/consulting
+
 ## Industries served
 
 Retail & distribution, financial services, healthcare, consumer brands & e-commerce, furniture retail, recycling & SaaS, EV charging & smart infrastructure, and travel & visa services — evidenced by delivered projects (see Case Studies below). EdgeWeb also serves early-stage/startup teams across other sectors building a first product.
@@ -74,7 +78,7 @@ All case studies: https://www.edgeweb.co/case-studies
 
 ## Blog
 
-All posts: https://www.edgeweb.co/blog — covering software cost and budgeting, choosing a development agency, in-house vs. outsourced development, hiring a remote engineering team in India, AI automation (for small businesses and for operational efficiency), AI agents vs. chatbots, technical SEO, website redesign, native vs. cross-platform app development, low-code vs. custom software, brand identity, custom booking systems, security by design, and software development trends for 2026.
+All posts: https://www.edgeweb.co/blog — covering software cost and budgeting, choosing a development agency, in-house vs. outsourced development, hiring a remote engineering team in India, AI automation (for small businesses and for operational efficiency), AI agents vs. chatbots, technical SEO, identifying and avoiding AI-generated ("AI slop") websites, website redesign, native vs. cross-platform app development, low-code vs. custom software, brand identity, custom booking systems, security by design, what a technology consultant actually does, build vs. buy vs. consult, and software development trends for 2026.
 
 A glossary of software, web, SEO, AI and business terms is available at https://www.edgeweb.co/glossary.
 

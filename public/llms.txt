@@ -14,6 +14,7 @@ EdgeWeb was founded in 2019 (legal name: EdgeWeb Infotech LLP) and builds custom
 - [Branding & UI/UX](https://www.edgeweb.co/services/branding-ui-ux): Brand strategy, logo and visual identity, UI/UX and product design, design systems.
 - [Low-Code / No-Code](https://www.edgeweb.co/services/low-code-no-code): Rapid MVPs, internal tools, workflow systems and automation platforms.
 - [Custom Solutions](https://www.edgeweb.co/services/custom-solutions): Custom CRM/ERP, dashboards, booking systems, portals and data platforms.
+- [Technology Consulting](https://www.edgeweb.co/services/consulting): Independent technology consulting — audits, architecture reviews, build-vs-buy decisions, and digital transformation roadmaps.
 
 ## Company
 

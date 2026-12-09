@@ -11,7 +11,15 @@ export default function ServiceCover({ name, variant = 'card' }) {
 
   return (
     <div className={`svc-cover svc-cover--${variant}`}>
-      <img src={image.src} alt={image.alt} className="svc-cover-photo" loading="lazy" width="960" height="640" />
+      <img
+        src={image.src}
+        alt={image.alt}
+        className="svc-cover-photo"
+        width="960"
+        height="640"
+        loading={variant === 'hero' ? 'eager' : 'lazy'}
+        fetchPriority={variant === 'hero' ? 'high' : 'auto'}
+      />
       <div className="svc-cover-tint" aria-hidden="true" />
       <span className="svc-cover-icon-badge" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="svc-cover-icon">

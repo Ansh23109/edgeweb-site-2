@@ -47,7 +47,7 @@ export default function Footer({ showGoodfirmsBadge = false }) {
           </div>
 
           <div className="mega-col">
-            <h4>Explore</h4>
+            <h3>Explore</h3>
             <ul>
               {FOOTER_EXPLORE_LINKS.map((l) => (
                 <li key={l.href}><a href={l.href}>{l.label}</a></li>
@@ -56,7 +56,7 @@ export default function Footer({ showGoodfirmsBadge = false }) {
           </div>
 
           <div className="mega-col">
-            <h4>Services</h4>
+            <h3>Services</h3>
             <ul>
               {FOOTER_SERVICE_LINKS.map((l) => (
                 <li key={l.href}><a href={l.href}>{l.label}</a></li>
