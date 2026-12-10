@@ -29,9 +29,15 @@ export default function Footer({ showGoodfirmsBadge = false }) {
             </p>
             <p style={{ fontSize: 12.5, color: 'var(--ink-faint)', marginTop: 10 }}>{BUSINESS_ADDRESS_DISPLAY}</p>
             {showGoodfirmsBadge && (
-              <div className="footer-goodfirms" aria-label="GoodFirms verified company badge">
+              <a
+                href="https://www.goodfirms.co/company/edgeweb-infotech-llp"
+                target="_blank"
+                rel="noopener"
+                className="footer-goodfirms"
+                aria-label="EdgeWeb's verified profile on GoodFirms (opens in a new tab)"
+              >
                 <img src="/images/goodfirms-badge.png" alt="GoodFirms" />
-              </div>
+              </a>
             )}
             <div className="social-row">
               <a href={LINKEDIN_URL} target="_blank" rel="noopener" aria-label="EdgeWeb on LinkedIn">
