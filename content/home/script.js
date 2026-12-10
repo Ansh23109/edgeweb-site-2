@@ -1,11 +1,16 @@
 (function(){
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- kinetic hero headline reveal ---------- */
+  const heroHeading = document.getElementById('site-hero-heading');
+  const revealHero = () => { if(heroHeading) heroHeading.classList.add('is-revealed'); };
+
   /* ---------- preloader ---------- */
   const preloader = document.getElementById('preloader');
   const preloaderCount = document.getElementById('preloaderCount');
   if(reduceMotion || !preloader){
     if(preloader) preloader.remove();
+    revealHero();
   } else {
     document.body.style.overflow = 'hidden';
     let n = 0;
@@ -20,6 +25,7 @@
         clearInterval(countInterval);
         preloaderCount.textContent = '100';
         preloader.classList.add('opening');
+        revealHero();
         document.body.style.overflow = '';
         setTimeout(()=>{ preloader.classList.add('done'); preloader.remove(); }, 950);
       }, 550);
@@ -29,6 +35,7 @@
       if(preloader.isConnected && !preloader.classList.contains('opening')){
         clearInterval(countInterval);
         preloader.classList.add('opening');
+        revealHero();
         document.body.style.overflow = '';
         setTimeout(()=>{ preloader.classList.add('done'); preloader.remove(); }, 950);
       }
@@ -146,6 +153,40 @@
     revealEls.forEach(el=>io.observe(el));
   } else {
     revealEls.forEach(el=>el.classList.add('is-in'));
+  }
+
+  /* ---------- pinned horizontal case rail ---------- */
+  const railTrack = document.getElementById('caseRailTrack');
+  const railCards = document.getElementById('caseRailCards');
+  if(railTrack && railCards && !reduceMotion && matchMedia('(min-width:761px)').matches){
+    let railDistance = 0;
+    let railActive = false;
+
+    const setupRail = () => {
+      railDistance = Math.max(0, railCards.scrollWidth - window.innerWidth);
+      railTrack.style.height = (window.innerHeight + railDistance) + 'px';
+    };
+    setupRail();
+    window.addEventListener('resize', setupRail);
+
+    if('IntersectionObserver' in window){
+      const railIo = new IntersectionObserver((entries)=>{ railActive = entries[0].isIntersecting; }, { threshold:0 });
+      railIo.observe(railTrack);
+    } else {
+      railActive = true;
+    }
+
+    let railTicking = false;
+    const updateRail = () => {
+      railTicking = false;
+      if(!railActive || railDistance <= 0) return;
+      const rect = railTrack.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, -rect.top / railDistance));
+      railCards.style.transform = `translateX(${-progress * railDistance}px)`;
+    };
+    window.addEventListener('scroll', () => {
+      if(!railTicking){ requestAnimationFrame(updateRail); railTicking = true; }
+    }, { passive:true });
   }
 
   /* ---------- magnetic buttons ---------- */
