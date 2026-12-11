@@ -285,6 +285,7 @@
     .hero-inner{ flex-wrap:nowrap; justify-content:space-between; gap:64px; }
     .hero-copy{ width:auto; max-width:760px; flex:1 1 680px; text-align:left; margin:0; }
     .hero-copy h1{ font-size:clamp(44px, 5.4vw, 86px); }
+    .kinetic-heading{ align-items:flex-start; }
     .hero-copy .eyebrow{ margin:0 0 26px; justify-content:flex-start; }
     .hero-sub{ margin:28px 0 0; }
     .hero-actions{ justify-content:flex-start; }
