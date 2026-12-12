@@ -6,6 +6,7 @@ import StickyCtas from '../components/StickyCtas';
 import DiscoveryModal from '../components/DiscoveryModal';
 import ChromeEffects from '../components/ChromeEffects';
 import HeroVortex from '../components/HeroVortex';
+import Experience from '../components/experience/Experience';
 import JsonLd from '../components/JsonLd';
 import { readContent } from '../lib/content';
 import { websiteSchema, faqSchema, HOME_FAQS } from '../lib/schema';
@@ -66,6 +67,7 @@ export default function HomePage() {
       <Footer showGoodfirmsBadge />
       <StickyCtas />
       <DiscoveryModal />
+      <Experience />
 
       <Script id="home-script" strategy="afterInteractive">
         {script}
