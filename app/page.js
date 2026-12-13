@@ -9,6 +9,7 @@ import HeroVortex from '../components/HeroVortex';
 import Experience from '../components/experience/Experience';
 import MoltenHeroGate from '../components/experience/molten/MoltenHeroGate';
 import FireHeroGate from '../components/experience/fire/FireHeroGate';
+import SnowFall from '../components/SnowFall';
 import JsonLd from '../components/JsonLd';
 import { readContent } from '../lib/content';
 import { websiteSchema, faqSchema, HOME_FAQS } from '../lib/schema';
@@ -63,6 +64,7 @@ export default function HomePage() {
           <div className="hero-vignette" aria-hidden="true" />
           <FireHeroGate />
           <div className="wrap hero-inner" dangerouslySetInnerHTML={{ __html: heroInnerHtml }} />
+          <SnowFall />
         </section>
 
         <div dangerouslySetInnerHTML={{ __html: mainHtml }} />

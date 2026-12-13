@@ -21,11 +21,23 @@ export const fireConfig = {
     emberCore: 0xfff2d9,
     catchableGold: 0xffcf6b,
   },
+  bonfire: {
+    // Fractions of the hero's own width/height (0,0 = bottom-left) and a
+    // fixed pixel radius, so the bonfire stays a consistent physical size
+    // regardless of hero width — see fireMaterial.ts's local-frame remap.
+    centerXFrac: 0.86,
+    centerYFrac: 0.1,
+    radiusPxX: 110,
+    radiusPxY: 150,
+  },
   band: {
-    baseHeight: 0.27, // fraction of hero height the flame band occupies at rest
-    heatHeightGain: 0.12, // extra band height at full heat
-    tongueVariance: 0.08,
-    brightness: 0.68, // overall dimming so the band never washes out text above it
+    // These now read as fractions of the bonfire's own local frame (built
+    // in fireMaterial.ts), not the hero's height — a contained flame needs
+    // to fill most of its own box, not a sliver of it.
+    baseHeight: 0.6,
+    heatHeightGain: 0.22,
+    tongueVariance: 0.16,
+    brightness: 0.85,
   },
   motion: {
     riseSpeed: 0.32,
@@ -37,17 +49,20 @@ export const fireConfig = {
     stokeDecayPerSecond: 0.9, // stoke flare strength multiplier per second
   },
   embers: {
-    countDesktop: 90,
-    countMobile: 45,
+    countDesktop: 26,
+    countMobile: 14,
     mobileBreakpointPx: 700,
-    baseSpeed: 55, // px/sec rise
-    speedVariance: 30,
-    driftAmplitude: 18,
-    baseRadius: 2.2,
-    radiusVariance: 1.6,
-    catchableRadius: 5.5,
+    baseSpeed: 45, // px/sec rise
+    speedVariance: 25,
+    driftAmplitude: 14,
+    baseRadius: 2,
+    radiusVariance: 1.4,
+    catchableRadius: 5,
     catchableIntervalMs: [4000, 7000],
     catchableHitRadiusPx: 46,
+    // Embers now spawn from the bonfire's own footprint instead of
+    // scattering across the full hero width — see embers.ts.
+    spawnSpreadPxX: 70,
   },
   heat: {
     riseFromPointerPxPerFrame: 0.00012,

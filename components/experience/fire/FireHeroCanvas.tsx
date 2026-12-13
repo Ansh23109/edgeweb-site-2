@@ -65,6 +65,9 @@ export default function FireHeroCanvas() {
 
         let width = 0;
         let height = 0;
+        // Bonfire center in the same "centered pixel, Y-up" space the
+        // camera/embers use — recomputed on every resize.
+        let bonfireCenter = { x: 0, y: 0 };
         const isMobile = () => width < fireConfig.embers.mobileBreakpointPx;
 
         const emberCount = window.innerWidth < fireConfig.embers.mobileBreakpointPx
@@ -85,6 +88,12 @@ export default function FireHeroCanvas() {
           camera.updateProjectionMatrix();
 
           flamePlane.scale.set(width, height, 1);
+          uniforms.uResolution.value.set(width, height);
+
+          bonfireCenter = {
+            x: (fireConfig.bonfire.centerXFrac - 0.5) * width,
+            y: -height / 2 + fireConfig.bonfire.centerYFrac * height,
+          };
 
           const dpr = Math.min(
             window.devicePixelRatio || 1,
@@ -99,12 +108,11 @@ export default function FireHeroCanvas() {
         resize();
         window.addEventListener('resize', resize);
 
-        // ---- pointer: two coordinate spaces are needed ----
-        // - uv (0..1, v=0 at bottom) for the flame shader's wind/stoke uniforms
-        // - centered pixel space (origin at hero center, Y-up) for embers,
-        //   matching how the ember system's own positions are expressed.
+        // Pointer tracked in centered pixel space (origin at hero center,
+        // Y-up) — the same space embers and the bonfire center use, and
+        // the wind lean below derives from the offset between this and
+        // bonfireCenter rather than a separate uv-space reading.
         const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-        let pointerUv = { x: 0.5, y: 0.2 };
         let pointerCentered: { x: number; y: number } | null = null;
         let pointerActive = false;
         let lastClientX = 0;
@@ -119,10 +127,6 @@ export default function FireHeroCanvas() {
           const dy = clientY - lastClientY;
           const speed = Math.sqrt(dx * dx + dy * dy) / dt; // px/sec
 
-          pointerUv = {
-            x: (clientX - rect.left) / rect.width,
-            y: 1 - (clientY - rect.top) / rect.height,
-          };
           pointerCentered = {
             x: clientX - rect.left - width / 2,
             y: -(clientY - rect.top - height / 2),
@@ -155,6 +159,19 @@ export default function FireHeroCanvas() {
         }
         function handleClick(e: MouseEvent) {
           const rect = heroEl!.getBoundingClientRect();
+          const clickCentered = {
+            x: e.clientX - rect.left - width / 2,
+            y: -(e.clientY - rect.top - height / 2),
+          };
+          const distToBonfire = Math.hypot(
+            clickCentered.x - bonfireCenter.x,
+            clickCentered.y - bonfireCenter.y
+          );
+          // Only stoke when the click actually lands near the bonfire —
+          // otherwise a click on, say, the CTA buttons would pop a flare
+          // visibly detached from the fire itself.
+          if (distToBonfire > fireConfig.bonfire.radiusPxX * 2.2) return;
+
           stokeTarget = {
             x: (e.clientX - rect.left) / rect.width,
             y: 1 - (e.clientY - rect.top) / rect.height,
@@ -214,7 +231,16 @@ export default function FireHeroCanvas() {
           stokeStrength *= Math.pow(fireConfig.motion.stokeDecayPerSecond, dt * 60);
           heat = Math.max(heat - fireConfig.heat.decayPerFrame, 0);
 
-          const windX = (pointerUv.x - 0.5) * 2;
+          // Lean is driven by the pointer's horizontal offset from the
+          // bonfire itself (not its absolute hero position), so it's
+          // strongest near the fire and fades out the further away the
+          // pointer wanders — matches "flames lean away from the cursor"
+          // reading naturally for a small, localized fire rather than a
+          // full-width band.
+          const windRangePx = 260;
+          const windX = pointerCentered
+            ? Math.max(-1, Math.min(1, (pointerCentered.x - bonfireCenter.x) / windRangePx))
+            : 0;
           uniforms.uWind.value.set(windX, 0);
           uniforms.uGust.value = gustCurrent;
           uniforms.uStoke.value.set(stokeTarget.x, stokeTarget.y, stokeStrength);
@@ -222,8 +248,7 @@ export default function FireHeroCanvas() {
 
           const { caught } = emberSystem.update({
             dt,
-            width,
-            height,
+            bonfireCenter,
             heat,
             pointer: pointerCentered,
             pointerActive,

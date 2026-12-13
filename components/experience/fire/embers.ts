@@ -54,13 +54,13 @@ export function createEmberSystem(cfg: FireConfig, count: number) {
   const embers: Ember[] = [];
   let catchableIndex = -1;
 
-  function spawn(e: Ember, width: number, height: number, nearBottom: boolean) {
-    e.x = (Math.random() - 0.5) * width * 0.9;
-    e.y = nearBottom ? -height / 2 + Math.random() * height * 0.08 : -height / 2;
+  function spawn(e: Ember, bonfireCenter: { x: number; y: number }) {
+    e.x = bonfireCenter.x + (Math.random() - 0.5) * cfg.embers.spawnSpreadPxX;
+    e.y = bonfireCenter.y + Math.random() * 20;
     e.vx = (Math.random() - 0.5) * cfg.embers.driftAmplitude;
     e.vy = cfg.embers.baseSpeed + Math.random() * cfg.embers.speedVariance;
     e.life = 0;
-    // Tuned so embers fade out within the lower half of the hero, rather
+    // Tuned so embers fade out a few hundred px above the bonfire, rather
     // than traveling all the way up into the headline/subheading text.
     e.lifeSpeed = 0.34 + Math.random() * 0.16;
     e.radius = cfg.embers.baseRadius + Math.random() * cfg.embers.radiusVariance;
@@ -70,7 +70,7 @@ export function createEmberSystem(cfg: FireConfig, count: number) {
 
   for (let i = 0; i < count; i++) {
     const e: Ember = { x: 0, y: 0, vx: 0, vy: 0, life: Math.random(), lifeSpeed: 0.2, radius: 2, seed: 0, catchable: false };
-    spawn(e, 800, 400, false);
+    spawn(e, { x: 0, y: 0 });
     e.life = Math.random(); // stagger initial lifetimes so they don't all pop at once
     embers.push(e);
   }
@@ -93,15 +93,14 @@ export function createEmberSystem(cfg: FireConfig, count: number) {
    */
   function update(params: {
     dt: number;
-    width: number;
-    height: number;
+    bonfireCenter: { x: number; y: number };
     heat: number;
     pointer: { x: number; y: number } | null;
     pointerActive: boolean;
     nowMs: number;
     nextCatchableAt: { current: number };
   }) {
-    const { dt, width, height, heat, pointer, pointerActive, nowMs, nextCatchableAt } = params;
+    const { dt, bonfireCenter, heat, pointer, pointerActive, nowMs, nextCatchableAt } = params;
     let caught = false;
 
     maybePromoteCatchable(nowMs, nextCatchableAt);
@@ -119,9 +118,9 @@ export function createEmberSystem(cfg: FireConfig, count: number) {
         }
       }
 
-      if (e.life >= 1 || e.y > height / 2 + 20) {
+      if (e.life >= 1 || e.y > bonfireCenter.y + 320) {
         if (i === catchableIndex) catchableIndex = -1;
-        spawn(e, width, height, true);
+        spawn(e, bonfireCenter);
         continue;
       }
 

@@ -347,7 +347,10 @@
   function setActiveCap(idx){
     capList.querySelectorAll('.cap-item').forEach((el,i)=>el.classList.toggle('active', i===idx));
     capDetail.querySelectorAll('.cap-panel').forEach((el,i)=>el.classList.toggle('active', i===idx));
-    setActiveNode(idx);
+    // setActiveNode only exists when the legacy #edgeSystem SVG graph is
+    // present (see the `if (!svgHost)` branch below) — the current hero
+    // layout uses a static media card instead, so it's usually undefined.
+    if (typeof setActiveNode === 'function') setActiveNode(idx);
   }
 
   /* ---------- hero "Edge" node system (SVG) ---------- */
