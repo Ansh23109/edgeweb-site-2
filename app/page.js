@@ -1,7 +1,7 @@
 import Script from 'next/script';
 import Header from '../components/Header';
 import MobileMenu from '../components/MobileMenu';
-import Footer from '../components/Footer';
+import UnderwaterFooter from '../components/UnderwaterFooter';
 import StickyCtas from '../components/StickyCtas';
 import DiscoveryModal from '../components/DiscoveryModal';
 import ChromeEffects from '../components/ChromeEffects';
@@ -68,7 +68,7 @@ export default function HomePage() {
         <div dangerouslySetInnerHTML={{ __html: mainHtml }} />
       </main>
 
-      <Footer showGoodfirmsBadge />
+      <UnderwaterFooter showGoodfirmsBadge />
       <StickyCtas />
       <DiscoveryModal />
       <Experience />
