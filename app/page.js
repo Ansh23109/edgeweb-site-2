@@ -7,6 +7,7 @@ import DiscoveryModal from '../components/DiscoveryModal';
 import ChromeEffects from '../components/ChromeEffects';
 import HeroVortex from '../components/HeroVortex';
 import Experience from '../components/experience/Experience';
+import MoltenHeroGate from '../components/experience/molten/MoltenHeroGate';
 import JsonLd from '../components/JsonLd';
 import { readContent } from '../lib/content';
 import { websiteSchema, faqSchema, HOME_FAQS } from '../lib/schema';
@@ -56,6 +57,7 @@ export default function HomePage() {
 
       <main id="top">
         <section className="hero">
+          <MoltenHeroGate />
           <HeroVortex />
           <div className="hero-vignette" aria-hidden="true" />
           <div className="wrap hero-inner" dangerouslySetInnerHTML={{ __html: heroInnerHtml }} />
