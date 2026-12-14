@@ -42,6 +42,8 @@ const FAQS = [
   { q: 'What industries do you typically work with in Delhi NCR?', a: 'Retail and D2C brands, manufacturing and distribution businesses, healthcare providers and consulting firms make up most of our Delhi NCR client base — though the architecture-first approach works for any operating business.' },
   { q: 'Do you help with local SEO and Google Business Profile for Delhi NCR businesses?', a: 'Yes — local SEO, Google Business Profile optimization and location-based landing pages are part of our digital marketing service, especially useful for businesses competing across Delhi, Gurgaon and Noida specifically.' },
   { q: 'Do you quote in Indian Rupees for Delhi NCR clients?', a: 'Yes — Delhi NCR and other India-based clients are quoted in INR; international clients are typically quoted in USD.' },
+  { q: 'What does a website or software project typically cost for a Delhi NCR business?', a: "It depends on scope, the same way it does everywhere — but as a starting point, see our free cost calculator or full cost guide. We quote per phase in INR for Delhi NCR clients, so there's a fixed number before each phase starts rather than open-ended billing." },
+  { q: 'How is EdgeWeb different from a freelancer or another Delhi NCR agency?', a: "A freelancer usually covers one skill, and a larger agency often rotates a shared bench across many accounts. EdgeWeb keeps one senior team on the architecture from scoping through delivery — useful for Gurgaon and Noida businesses in particular, where we often follow an earlier vendor's half-finished build." },
 ];
 
 export default function DelhiNcrPage() {
